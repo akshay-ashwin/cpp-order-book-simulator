@@ -1,5 +1,6 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -Wextra -O2 -g -I/opt/homebrew/opt/googletest/include
+GTEST_PREFIX ?= /opt/homebrew/opt/googletest
+CXXFLAGS = -std=c++17 -Wall -Wextra -O2 -g -I$(GTEST_PREFIX)/include
 
 TARGET = orderbook
 OBJS = Order.o Trade.o OrderBook.o main.o
@@ -14,7 +15,7 @@ $(TARGET): $(OBJS)
 
 $(TEST_TARGET): $(TEST_OBJS)
 	$(CXX) $(CXXFLAGS) -o $(TEST_TARGET) $(TEST_OBJS) \
-	-L/opt/homebrew/opt/googletest/lib \
+	-L$(GTEST_PREFIX)/lib \
 	-lgtest -lgtest_main -pthread
 
 %.o: %.cpp
